@@ -21,6 +21,19 @@ p_vesta  = q_pallas = 0x40000000000000000000000000000000224698FC0994A8DD8C46EB21
 
 ¹ `zcash/pasta_curves` does not invert with an addition chain: its `invert()` uses constant-time Bernstein–Yang divsteps. The inversion rows are therefore compared with plain square-and-multiply (`254S + 73M` / `254S + 76M`), not with zcash. The square-root rows are compared with the `pow_by_t_minus1_over2` chains in `zcash/pasta_curves` v0.6.4 (commit `a9460f8`).
 
+### Against `mmcloughlin/addchain`
+
+The standard tool for generating addition chains, [`mmcloughlin/addchain`](https://github.com/mmcloughlin/addchain) v0.4.0 (`addchain search`, default settings), finds these chains for the same exponents:
+
+| Exponent | `addchain` v0.4.0 | **VerifyHash Chain** | **Length** | `0.80S + M` |
+|---|---|---|---:|---:|
+| **`Vesta Fp / Pallas Fq` Sqrt** `((T-1)/2)` | `243` (`217S + 26M`) | **`238` (`218S + 20M`)** | **`-5`** | **194.40** *(vs 199.60)* |
+| **`Pallas Fp / Vesta Fq` Sqrt** `((T-1)/2)` | `244` (`218S + 26M`) | **`239` (`218S + 21M`)** | **`-5`** | **195.40** *(vs 200.40)* |
+| **`Vesta Fp / Pallas Fq` Inv** `(q - 2)` | `282` (`249S + 33M`) | **`275` (`253S + 22M`)** | **`-7`** | **224.40** *(vs 232.20)* |
+| **`Pallas Fp / Vesta Fq` Inv** `(p - 2)` | `283` (`249S + 34M`) | **`276` (`253S + 23M`)** | **`-7`** | **225.40** *(vs 233.20)* |
+
+The VerifyHash chains are shorter in every case. They are also cheaper at every practical S/M ratio: Pallas sqrt has the same squarings and 5 fewer multiplications; Vesta sqrt trades 1 extra squaring for 6 fewer multiplications; the inversions trade 4 extra squarings for 11 fewer multiplications. None of these lengths is proved optimal.
+
 ### Highlights
 - **Zero-tradeoff square-root speedups (`pow_by_t_minus1_over2`):** Unlike modular inversion, constant-time Tonelli–Shanks square roots cannot be replaced by Bernstein–Yang divsteps and rely directly on fixed addition chains in production libraries.
   - **`vesta_sqrt_218s_20m.acc`** cuts **both 5 squarings AND 4 multiplications** (`-9` total ops) vs. live `zcash/pasta_curves` `fq.rs` (`247 → 238`), while needing **only 6 live 256-bit registers (`192 bytes`)** — strictly faster for **every `S/M` ratio** and smaller in memory.

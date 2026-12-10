@@ -1,13 +1,42 @@
 {
   "title": "Pasta curves (Pallas & Vesta): constant-time addition chains for square root and inversion",
   "upload_type": "software",
-  "description": "<p>Constant-time addition chains for the four core exponentiations of the Pasta curve cycle (Pallas and Vesta), p<sub>Pallas</sub> = 0x40000000000000000000000000000000224698fc094cf91b992d30ed00000001 and p<sub>Vesta</sub> = 0x40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001.</p><p>Square root, exponent (T-1)/2 with p-1 = 2<sup>32</sup>T: Vesta Fp / Pallas Fq 238 = 218 S + 20 M (6 peak live registers in place), against 247 = 223 S + 24 M in zcash/pasta_curves v0.6.4 (fq.rs); Pallas Fp / Vesta Fq 239 = 218 S + 21 M (9 registers), against 246 = 223 S + 23 M (fp.rs). Both use fewer squarings and fewer multiplications, so they are cheaper at every S/M ratio.</p><p>Fermat inversion, exponent p-2: Vesta 275 = 253 S + 22 M, Pallas 276 = 253 S + 23 M (plain square-and-multiply: 327 and 330). zcash/pasta_curves itself inverts with Bernstein-Yang divsteps, not an addition chain.</p><p>Contents: each chain in addchain-style notation (.acc), as an explicit step index list (*_steps.txt), and a zero-dependency Python verifier (verify.py) that rebuilds every chain from 1, checks operation counts and final exponents, and runs 100 modular checks per chain.</p>",
-  "creators": [{ "name": "VerifyHash" }],
+  "description": "<p>Constant-time addition chains for the four core exponentiations of the Pasta curve cycle (Pallas and Vesta), p<sub>Pallas</sub> = 0x40000000000000000000000000000000224698fc094cf91b992d30ed00000001 and p<sub>Vesta</sub> = 0x40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001.</p><p>Square root, exponent (T-1)/2 with p-1 = 2<sup>32</sup>T: Vesta Fp / Pallas Fq 238 = 218 S + 20 M (6 peak live registers in place), against 247 = 223 S + 24 M in zcash/pasta_curves v0.6.4 (fq.rs); Pallas Fp / Vesta Fq 239 = 218 S + 21 M (9 registers), against 246 = 223 S + 23 M (fp.rs). Both use fewer squarings and fewer multiplications, so they are cheaper at every S/M ratio.</p><p>Fermat inversion, exponent p-2: Vesta 275 = 253 S + 22 M, Pallas 276 = 253 S + 23 M (plain square-and-multiply: 327 and 330). zcash/pasta_curves itself inverts with Bernstein-Yang divsteps, not an addition chain.</p><p>Against mmcloughlin/addchain v0.4.0 (addchain search, default settings) for the same exponents: square root 243 = 217 S + 26 M (Vesta) and 244 = 218 S + 26 M (Pallas); inversion 282 = 249 S + 33 M (Vesta) and 283 = 249 S + 34 M (Pallas). The chains here are 5 operations shorter for both square roots and 7 shorter for both inversions. None of these lengths is proved optimal.</p><p>Contents: each chain in addchain-style notation (.acc), as an explicit step index list (*_steps.txt), and a zero-dependency Python verifier (verify.py) that rebuilds every chain from 1, checks operation counts and final exponents, and runs 100 modular checks per chain.</p>",
+  "creators": [
+    {
+      "name": "VerifyHash"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["addition chain", "Pasta curves", "Pallas", "Vesta", "square root", "Tonelli-Shanks", "Fermat inversion", "constant-time", "Halo 2", "zcash", "elliptic curve cryptography"],
+  "keywords": [
+    "addition chain",
+    "Pasta curves",
+    "Pallas",
+    "Vesta",
+    "square root",
+    "Tonelli-Shanks",
+    "Fermat inversion",
+    "constant-time",
+    "Halo 2",
+    "zcash",
+    "elliptic curve cryptography"
+  ],
   "related_identifiers": [
-    { "identifier": "https://verifyhash.com/research/pasta-addition-chains/", "relation": "isDocumentedBy", "scheme": "url" },
-    { "identifier": "https://github.com/zcash/pasta_curves/tree/a9460f85ea61aa93848740f023bf102494bc325d", "relation": "references", "scheme": "url" }
+    {
+      "identifier": "https://verifyhash.com/research/pasta-addition-chains/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/zcash/pasta_curves/tree/a9460f85ea61aa93848740f023bf102494bc325d",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/mmcloughlin/addchain",
+      "relation": "references",
+      "scheme": "url"
+    }
   ],
   "version": "1.0.0"
 }
