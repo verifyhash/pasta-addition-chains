@@ -1,0 +1,40 @@
+// pallas_sqrt_218s_21m.acc — Constant-Time Addition Chain for Pallas Fp / Vesta Fq Sqrt ((T - 1) / 2)
+// Author   : VerifyHash (https://verifyhash.com)
+// Modulus  : 0x40000000000000000000000000000000224698fc094cf91b992d30ed00000001
+// Exponent : 0x2000000000000000000000000000000011234c7e04a67c8dcc969876
+// Ops      : 239 total = 218 squarings + 21 multiplications (0.80S+M = 195.40, 0.92S+M = 221.56)
+
+v2       = double(x)        // 2
+v4       = double(v2)        // 4
+v5       = add(v4, x)    // 5
+v10      = double(v5)        // 10
+v15      = add(v5, v10)    // 15
+v30      = double(v15)        // 30
+v60      = double(v30)        // 60
+v120     = double(v60)        // 120
+v121     = add(v120, x)    // 121
+v241     = add(v121, v120)    // 241
+v482     = double(v241)        // 482
+v723     = add(v482, v241)    // 723
+v301     = add(v241, v60)    // 301
+v1024    = add(v723, v301)    // 1024
+v2048    = double(v1024)        // 2048
+v4096    = double(v2048)        // 4096
+v4217    = add(v4096, v121)    // 4217
+
+acc      = shift(v4096, 116)  // 2^128
+
+acc = add(shift(acc,  8), v121)
+acc = add(shift(acc,  4), v241)
+acc = add(shift(acc,  8), v4217)
+acc = add(shift(acc,  4), v723)
+acc = add(shift(acc,  4), v15)
+acc = add(shift(acc, 10), x)
+acc = add(shift(acc,  9), v4217)
+acc = add(shift(acc,  7), v4217)
+acc = add(shift(acc,  8), v5)
+acc = add(shift(acc,  5), v723)
+acc = add(shift(acc, 11), v301)
+acc = add(shift(acc, 11), v301)
+acc = add(shift(acc,  3), v723)
+return shift(acc, 1)

@@ -1,0 +1,45 @@
+// pallas_inv_253s_23m.acc — Constant-Time Addition Chain for Pallas Fp / Vesta Fq Inversion (p - 2)
+// Author   : VerifyHash (https://verifyhash.com)
+// Modulus  : 0x40000000000000000000000000000000224698fc094cf91b992d30ed00000001
+// Exponent : 0x40000000000000000000000000000000224698fc094cf91b992d30ecffffffff
+// Ops      : 276 total = 253 squarings + 23 multiplications (0.80S+M = 225.40, 0.92S+M = 255.76)
+
+v2       = double(x)        // 2
+v3       = add(x, v2)    // 3
+v6       = double(v3)        // 6
+v12      = double(v6)        // 12
+v15      = add(v3, v12)    // 15
+v30      = double(v15)        // 30
+v60      = double(v30)        // 60
+v120     = double(v60)        // 120
+v240     = double(v120)        // 240
+v480     = double(v240)        // 480
+v483     = add(v3, v480)    // 483
+v963     = add(v480, v483)    // 963
+v1023    = add(v963, v60)    // 1023
+v2046    = double(v1023)        // 2046
+v4092    = double(v2046)        // 4092
+v8184    = double(v4092)        // 8184
+v16368   = double(v8184)        // 16368
+v17331   = add(v16368, v963)    // 17331
+v16383   = add(v16368, v15)    // 16383
+v16384   = add(x, v16383)    // 16384
+v1926    = double(v963)        // 1926
+v2409    = add(v1926, v483)    // 2409
+v32767   = add(v16384, v16383)    // 32767
+
+acc      = shift(v16384, 114)  // 2^128
+
+acc = add(shift(acc,  5), v15)
+acc = add(shift(acc, 13), v17331)
+acc = add(shift(acc,  4), v2409)
+acc = add(shift(acc,  6), v32767)
+acc = add(shift(acc, 21), v17331)
+acc = add(shift(acc,  1), v2409)
+acc = add(shift(acc,  4), v16383)
+acc = add(shift(acc,  7), v1023)
+acc = add(shift(acc,  6), v17331)
+acc = add(shift(acc, 14), v2409)
+acc = add(shift(acc, 15), v17331)
+acc = add(shift(acc, 15), v32767)
+return add(shift(acc, 15), v32767)
