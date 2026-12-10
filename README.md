@@ -1,5 +1,7 @@
 # Pasta Curves (`Pallas` & `Vesta`) — Constant-Time Addition Chains for Inversion & Square Root
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25037410.svg)](https://doi.org/10.5281/zenodo.25037410)
+
 Author: **VerifyHash** (<https://verifyhash.com>)  
 Date: 2026
 
@@ -47,6 +49,10 @@ python3 verify.py
 ```
 
 Verifies all 4 `.acc` schedules and all 4 `*_steps.txt` index files starting strictly from `{1}`, confirms exact `(S, M)` counts and peak live registers, and checks **100/100** random 255-bit modular exponentiations per chain (`400/400` total).
+
+## Cite
+
+VerifyHash (2026). *Pasta curves (Pallas & Vesta): constant-time addition chains for square root and inversion.* Zenodo. <https://doi.org/10.5281/zenodo.25037410>
 
 ## License
 
